@@ -1,13 +1,16 @@
 <template>
-  <div v-if="info" class="point-info-box" v-html="info" />
+  <div v-if="sanitizedInfo" class="point-info-box" v-html="sanitizedInfo" />
 </template>
 
 <script setup>
 import { computed } from 'vue'
+import DOMPurify from 'dompurify'
 
 const props = defineProps({
   info: { type: String, default: '' }
 })
+
+const sanitizedInfo = computed(() => DOMPurify.sanitize(props.info))
 </script>
 
 <style scoped>
